@@ -1,0 +1,13 @@
+{
+    "AllowOrigins": [
+        "*"
+    ],
+    "AllowMethods": [
+        "GET",
+        "POST"
+    ],
+    "AllowHeaders": [
+        "content-type"
+    ],
+    "MaxAge": 3600
+}

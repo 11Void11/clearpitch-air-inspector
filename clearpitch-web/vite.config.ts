@@ -32,7 +32,12 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
-    tanstackStart(),
+    tanstackStart({
+      spa: {
+        enabled: true,
+        prerender: { outputPath: "/index" },
+      },
+    }),
     viteReact(),
   ],
 });
