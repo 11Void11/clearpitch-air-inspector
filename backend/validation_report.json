@@ -1,0 +1,75 @@
+{
+  "label": "DEVELOPMENT rolling-origin, 2 folds",
+  "final": false,
+  "rule": "coverage>=75.0 and ci_hi>=80.0",
+  "meta": {
+    "first_obs": "2026-10-14T05:00:00",
+    "last_obs": "2026-12-13T04:00:00",
+    "practice_hours_only": true,
+    "cal_days": 21,
+    "test_days": 7,
+    "pattern_days": 21
+  },
+  "results": {
+    "3": {
+      "n": 152,
+      "days": 13,
+      "coverage_pct": 78.3,
+      "ci95_pct": [
+        64.5,
+        90.3
+      ],
+      "below_pct": 9.2,
+      "above_pct": 12.5,
+      "median_ratio_cal": 1.009,
+      "median_ratio_test": 1.034,
+      "mean_width_ugm3": 83,
+      "meets_rule": true
+    },
+    "6": {
+      "n": 150,
+      "days": 13,
+      "coverage_pct": 84.0,
+      "ci95_pct": [
+        71.5,
+        94.4
+      ],
+      "below_pct": 9.3,
+      "above_pct": 6.7,
+      "median_ratio_cal": 0.969,
+      "median_ratio_test": 1.026,
+      "mean_width_ugm3": 104,
+      "meets_rule": true
+    },
+    "12": {
+      "n": 145,
+      "days": 13,
+      "coverage_pct": 82.8,
+      "ci95_pct": [
+        68.0,
+        93.9
+      ],
+      "below_pct": 12.4,
+      "above_pct": 4.8,
+      "median_ratio_cal": 0.922,
+      "median_ratio_test": 0.964,
+      "mean_width_ugm3": 141,
+      "meets_rule": true
+    },
+    "24": {
+      "n": 140,
+      "days": 12,
+      "coverage_pct": 84.3,
+      "ci95_pct": [
+        72.9,
+        94.6
+      ],
+      "below_pct": 7.9,
+      "above_pct": 7.9,
+      "median_ratio_cal": 0.833,
+      "median_ratio_test": 1.028,
+      "mean_width_ugm3": 154,
+      "meets_rule": true
+    }
+  }
+}
