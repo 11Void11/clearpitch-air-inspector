@@ -46,3 +46,14 @@ Thumbs.db
 /aws/targets.json
 /aws/out.json
 /aws/*.zip
+/aws/api-policy.json
+
+# AWS local artifacts
+/aws/test-*.json
+/aws/out.json
+/aws/api-policy.json
+/aws/*.zip
+
+# Recovered / backup README copies
+README_backup.txt
+README_recovered.md
