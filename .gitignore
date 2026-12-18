@@ -1,0 +1,48 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node / frontend
+node_modules/
+dist/
+.tanstack/
+.vite/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Old prototype and root-level research scripts
+/frontend/
+/package-lock.json
+/*.py
+
+# Backend backup and scratch files
+/backend/*backup*.py
+/backend/try_*.py
+
+# Frontend research scripts
+/clearpitch-web/*.py
+
+# AWS local credentials, deployment settings and generated packages
+/aws/trust.json
+/aws/fetch-policy.json
+/aws/env.json
+/aws/targets.json
+/aws/out.json
+/aws/*.zip
