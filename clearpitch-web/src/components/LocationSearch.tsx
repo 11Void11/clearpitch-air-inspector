@@ -255,7 +255,7 @@ export function LocationSearch({ isInsideIndia, onSelectPlace }: LocationSearchP
                 if (!ev.currentTarget.contains(ev.relatedTarget)) setOpen(false);
             }}
         >
-            <div className="liquid-glass flex min-h-[56px] items-center gap-3 rounded-full px-4 transition-shadow focus-within:ring-2 focus-within:ring-[#0071e3]/60 sm:px-5">
+            <div className="liquid-glass flex min-h-[56px] items-center gap-3 rounded-full px-4 transition-shadow focus-within:ring-2 focus-within:ring-[#16324f]/60 sm:px-5">
                 <Search className="h-5 w-5 shrink-0 text-[#425d7c]" aria-hidden="true" />
                 <input
                     type="text"
@@ -284,7 +284,7 @@ export function LocationSearch({ isInsideIndia, onSelectPlace }: LocationSearchP
                 {loading && (
                     <span
                         aria-hidden="true"
-                        className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[#0071e3]/25 border-t-[#0071e3]"
+                        className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[#16324f]/25 border-t-[#16324f]"
                     />
                 )}
                 {query.length > 0 && (
@@ -296,7 +296,7 @@ export function LocationSearch({ isInsideIndia, onSelectPlace }: LocationSearchP
                             setNotice(null);
                             setOpen(false);
                         }}
-                        className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#425d7c] transition-colors hover:bg-white/60 hover:text-[#0b1f3a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]/60"
+                        className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#425d7c] transition-colors hover:bg-white/60 hover:text-[#0b1f3a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324f]/60"
                     >
                         <X className="h-4 w-4" />
                     </button>
@@ -349,7 +349,7 @@ export function LocationSearch({ isInsideIndia, onSelectPlace }: LocationSearchP
                                 <button
                                     type="button"
                                     onClick={() => setRetryTick((t) => t + 1)}
-                                    className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#0071e3] px-4 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]/60 focus-visible:ring-offset-2"
+                                    className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#16324f] px-4 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324f]/60 focus-visible:ring-offset-2"
                                 >
                                     Retry
                                 </button>

@@ -292,7 +292,7 @@ function ClearPitchApp() {
         <header className="liquid-glass liquid-widget refract mb-4 flex flex-col justify-between gap-4 sm:p-6 min-[900px]:flex-row min-[900px]:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="liquid-glass liquid-pill refract font-mono-tech py-1.5 px-3.5 text-[11px] uppercase tracking-wider text-[#0071e3]">
+              <span className="liquid-glass liquid-pill refract font-mono-tech py-1.5 px-3.5 text-[11px] uppercase tracking-wider text-[#16324f]">
                 India Winter Cricket
               </span>
 
@@ -419,7 +419,7 @@ function ClearPitchApp() {
 
         {/* Two-column Map + Playability Detail workspace */}
         <main className="grid grid-cols-1 gap-4 min-[900px]:grid-cols-[1.06fr_0.94fr]">
-          <section className={`min-w-0 ${mobileTab === "map" ? "block" : "hidden min-[900px]:block"}`}>
+          <section className={`min-w-0 min-[900px]:sticky min-[900px]:top-4 min-[900px]:self-start ${mobileTab === "map" ? "block" : "hidden min-[900px]:block"}`}>
             <ClearPitchMap
               stations={stations}
               focusLocation={mapFocus}
@@ -473,7 +473,7 @@ function ClearPitchApp() {
               <button
                 type="button"
                 onClick={() => handleMobileTabChange("compare")}
-                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "compare" ? "ring-2 ring-[#0071e3]/70 text-[#0071e3]" : "opacity-85"
+                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "compare" ? "bg-[#16324f] !text-white ring-0" : "opacity-85"
                   }`}
               >
                 <Scale className="h-4 w-4" />
@@ -482,7 +482,7 @@ function ClearPitchApp() {
               <button
                 type="button"
                 onClick={() => handleMobileTabChange("map")}
-                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "map" ? "ring-2 ring-[#0071e3]/70 text-[#0071e3]" : "opacity-85"
+                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "map" ? "bg-[#16324f] !text-white ring-0" : "opacity-85"
                   }`}
               >
                 <MapIcon className="h-4 w-4" />
@@ -491,7 +491,7 @@ function ClearPitchApp() {
               <button
                 type="button"
                 onClick={() => handleMobileTabChange("detail")}
-                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "detail" ? "ring-2 ring-[#0071e3]/70 text-[#0071e3]" : "opacity-85"
+                className={`liquid-glass liquid-pill refract min-h-[44px] w-full justify-center py-2 px-2 text-[11px] font-bold ${mobileTab === "detail" ? "bg-[#16324f] !text-white ring-0" : "opacity-85"
                   }`}
               >
                 <BarChart3 className="h-4 w-4" />

@@ -146,7 +146,7 @@ export function GroundDetailPanel({
   if (loading && !assessment) {
     return (
       <div className="liquid-glass liquid-widget refract">
-        <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0071e3]">
+        <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#16324f]">
           Checking Nearby Sensors...
         </div>
         <p className="mt-2 text-sm text-[#425d7c]">
@@ -176,7 +176,7 @@ export function GroundDetailPanel({
   if (!assessment) {
     return (
       <div className="liquid-glass liquid-widget refract text-center">
-        <MapPin className="mx-auto h-7 w-7 text-[#0071e3]" />
+        <MapPin className="mx-auto h-7 w-7 text-[#16324f]" />
         <h2 className="mt-2 text-base font-bold text-[#0f2644]">
           Select a Ground or Tap the Map
         </h2>
@@ -217,7 +217,7 @@ export function GroundDetailPanel({
       <div className="liquid-glass liquid-widget refract sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">
+            <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#16324f]">
               GROUND PLAYABILITY BRIEF
             </div>
             <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-[#0f2644]">
@@ -343,7 +343,7 @@ export function GroundDetailPanel({
         <div className="liquid-glass liquid-widget refract sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0071e3]">
+              <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#16324f]">
                 {smogStatus.label}
               </div>
               <div className="tabular-nums mt-0.5 text-lg font-extrabold text-[#0f2644]">
@@ -355,7 +355,7 @@ export function GroundDetailPanel({
                   {slot.forecast_range[0]}–{slot.forecast_range[1]} µg/m³
                 </strong>{" "}
                 · {slot.horizon_h}h ahead ·{" "}
-                <span className="font-semibold text-[#0071e3]">{slot.playability}</span>
+                <span className="font-semibold text-[#16324f]">{slot.playability}</span>
               </p>
             </div>
             <span
@@ -439,7 +439,7 @@ export function GroundDetailPanel({
                       className={`relative flex-1 cursor-pointer rounded-t-md transition-all focus:outline-none ${isBest
                         ? "ring-2 ring-[#0f2644] ring-offset-1"
                         : isActive
-                          ? "ring-2 ring-[#0071e3] ring-offset-1"
+                          ? "ring-2 ring-[#16324f] ring-offset-1"
                           : "opacity-85 hover:opacity-100"
                         }`}
                       style={{
@@ -496,7 +496,7 @@ export function GroundDetailPanel({
             <button
               type="button"
               onClick={handleCopyCall}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#005ec2]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#16324f] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0c1f33]"
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? "Copied Practice Call!" : "Copy Practice Call for Team"}
@@ -508,7 +508,7 @@ export function GroundDetailPanel({
       {/* Save Ground form when tapping a new map pin */}
       {isNewPin && (
         <div className="liquid-glass liquid-widget refract">
-          <div className="font-mono-tech tabular-nums mb-2 text-xs font-semibold uppercase text-[#0071e3]">
+          <div className="font-mono-tech tabular-nums mb-2 text-xs font-semibold uppercase text-[#16324f]">
             Save Ground to Compare ({savedCount}/{MAX_GROUNDS})
           </div>
           <form onSubmit={handleSaveSubmit} className="flex flex-col gap-2 sm:flex-row">
@@ -518,11 +518,11 @@ export function GroundDetailPanel({
               onChange={(e) => setDraftName(e.target.value)}
               placeholder="Name this ground (e.g., Campus Oval)"
               maxLength={40}
-              className="min-h-[44px] flex-1 rounded-full border border-white/85 bg-white/75 px-4 py-2 text-sm text-[#0f2644] placeholder:text-[#425d7c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]"
+              className="min-h-[44px] flex-1 rounded-full border border-white/85 bg-white/75 px-4 py-2 text-sm text-[#0f2644] placeholder:text-[#425d7c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16324f]"
             />
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#005ec2]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#16324f] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0c1f33]"
             >
               <BookmarkPlus className="h-4 w-4" />
               Save Ground

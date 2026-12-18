@@ -312,7 +312,7 @@ export function ClearPitchMap({
     const pinIcon = L.divIcon({
       className: "clearpitch-plume-icon",
       html: `<div style="display:flex;flex-direction:column;align-items:center;">
-        <div style="width:24px;height:24px;border-radius:9999px;background:#0071e3;border:3px solid #ffffff;box-shadow:0 4px 12px rgba(0,113,227,0.45),0 0 0 1px rgba(15,38,68,0.2);"></div>
+        <div style="width:24px;height:24px;border-radius:9999px;background:#16324f;border:3px solid #ffffff;box-shadow:0 4px 12px rgba(22,50,79,0.40),0 0 0 1px rgba(15,38,68,0.2);"></div>
         <div style="width:2px;height:8px;background:#0f2644;border-radius:9999px;margin-top:-1px;"></div>
       </div>`,
       iconSize: [24, 32],
@@ -427,9 +427,9 @@ export function ClearPitchMap({
         <button
           type="button"
           onClick={handleMyLocation}
-          className="liquid-glass liquid-pill refract ml-auto min-h-[44px] py-1.5 px-3.5 text-xs text-[#0071e3] sm:min-h-[36px]"
+          className="liquid-glass liquid-pill refract ml-auto min-h-[44px] py-1.5 px-3.5 text-xs text-[#16324f] sm:min-h-[36px]"
         >
-          <LocateFixed className="h-3.5 w-3.5 text-[#0071e3]" />
+          <LocateFixed className="h-3.5 w-3.5 text-[#16324f]" />
           My Location
         </button>
       </div>
