@@ -2,7 +2,7 @@
 
 **Should we practise today, and when? A smog-aware cricket practice planner for India that shows how far to trust its own numbers.**
 
-> **Live demo:** `ADD-AMPLIFY-URL-HERE`  |  **Demo video:** `ADD-VIDEO-LINK-HERE`
+> **Live demo:** https://clearpitch.amplify.app/  |  **Demo video:** `ADD-VIDEO-LINK-HERE`
 >
 > Built for the AWS hackathon problem statement **Clear Air Window**: a nearby sensor with fresh readings can be more trustworthy than a distant sensor with stale ones. ClearPitch makes that trade-off visible.
 
@@ -219,6 +219,24 @@ The India country outline is based on Natural Earth geographic data, accessed th
 ### Map data
 
 Map data: (c) [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Attribution is also displayed in the map interface.
+
+### AI tools used for development
+
+| Tool | Used for |
+|---|---|
+| **Claude** (Anthropic) | Code review, frontend changes (forecast-validation safeguards in the detail and compare panels), the AWS deployment steps (DynamoDB, Lambda, EventBridge, IAM, SSM), and README drafting |
+| **ChatGPT** (OpenAI) | Earlier project planning and analysis, including the city-pattern and validation work |
+| **Google Gemini** | Generated the mascot image (`mascot.gif`) |
+
+I directed the work, ran every command myself, and checked the results before committing. Test and build outputs (`tsc`, `npm run build`, unit tests, Lambda invocations) came from my own machine and AWS account.
+
+### Development tooling
+
+- **AWS CLI** for deploying and checking DynamoDB, Lambda, EventBridge, IAM, SSM and CloudWatch
+- **Git** and **GitHub** for version control
+- **Python** and **unittest** for the backend and the ingestion tests
+- **Node.js**, **npm**, **Vite**, **TypeScript** and **Vitest** for the frontend
+- **VS Code** as the editor
 
 ---
 
