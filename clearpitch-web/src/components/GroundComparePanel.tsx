@@ -57,6 +57,10 @@ export function GroundComparePanel({
           <p className="mt-0.5 text-xs text-[#425d7c]">
             Compare estimated PM2.5 risk, sensor coverage and reading freshness.
           </p>
+          <p className="mt-0.5 text-[11px] text-[#425d7c]">
+            Ranking compares forecast windows, so it only includes cities with a validated forecast.
+            Other cities show their latest readings and are not ranked.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -121,17 +125,24 @@ export function GroundComparePanel({
             const currentDataDelayed =
               !ageKnown || age > 180;
 
-            const slotVerdict = forecastValidated
-              ? (bs.verdict ?? item.now.verdict ?? "Caution")
-              : currentDataDelayed
-                ? "Caution"
-                : (item.now.verdict ?? "Caution");
+            // Current verdict is kept separate from the forecast verdict.
+            const nowVerdict = item.now.verdict ?? "Caution";
 
+            // Delayed data may downgrade Go to Caution, but must never hide Caution or Avoid.
+            const slotVerdict = forecastValidated
+              ? (bs.verdict ?? nowVerdict)
+              : currentDataDelayed && nowVerdict === "Go"
+                ? "Caution"
+                : nowVerdict;
+
+            const nowWord = ageKnown && age < 120 ? "Now" : "Latest";
             const statusLabel = forecastValidated
               ? slotVerdict
               : currentDataDelayed
-                ? "Data Delayed"
-                : `Now: ${slotVerdict}`;
+                ? nowVerdict === "Go"
+                  ? "Data Delayed"
+                  : `${nowWord}: ${nowVerdict} · delayed`
+                : `${nowWord}: ${nowVerdict === "Go" && item.now.pm25_range[1] > 60 ? "Likely Go" : nowVerdict}`;
 
             const horizonKnown =
               typeof bs.horizon_h === "number" &&
@@ -169,17 +180,17 @@ export function GroundComparePanel({
 
             const freshnessLabel = !ageKnown
               ? "Age unavailable"
-              : age <= 180
-                ? "Recent readings"
-                : age <= 720
+              : age < 120
+                ? "Live readings"
+                : age <= 1440
                   ? "Delayed readings"
                   : "Stale readings";
 
             const freshnessColor = !ageKnown
               ? "text-slate-600 bg-slate-100"
-              : age <= 180
+              : age < 120
                 ? "text-emerald-800 bg-emerald-500/10"
-                : age <= 720
+                : age <= 1440
                   ? "text-amber-900 bg-amber-500/15"
                   : "text-rose-800 bg-rose-500/10";
 
@@ -209,8 +220,8 @@ export function GroundComparePanel({
                         <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-[#fef3c7] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#92400e]">
                           <Sparkles className="h-3 w-3 text-[#d97706]" />
                           {trust.label === "Low Trust"
-                            ? "Backend Pick · Low Trust"
-                            : "Recommended Ground"}
+                            ? "Best forecast · Low Trust"
+                            : "Best forecast window"}
                         </span>
                       )}
 

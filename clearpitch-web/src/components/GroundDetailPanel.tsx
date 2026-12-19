@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   AlertOctagon,
@@ -43,7 +42,7 @@ function getValidatedPlayabilityCopy(verdict: "Go" | "Caution" | "Avoid") {
   if (verdict === "Go") {
     return {
       headline: "SAFE TO PLAY",
-      body: "Clean afternoon window. Full 2-hour net & fielding session good to go.",
+      body: "Air in the best window is expected to be clean. Full 2-hour net & fielding session good to go.",
       bg: "rgba(16, 185, 129, 0.14)",
       border: "rgba(16, 185, 129, 0.42)",
       text: "#065f46",
@@ -53,7 +52,7 @@ function getValidatedPlayabilityCopy(verdict: "Go" | "Caution" | "Avoid") {
   if (verdict === "Avoid") {
     return {
       headline: "DO NOT PLAY",
-      body: "Heavy winter smog. Move practice to indoor nets or reschedule.",
+      body: "Heavy smog is expected even in the best window. Move practice to indoor nets or reschedule.",
       bg: "rgba(225, 29, 72, 0.13)",
       border: "rgba(225, 29, 72, 0.38)",
       text: "#881337",
@@ -62,7 +61,7 @@ function getValidatedPlayabilityCopy(verdict: "Go" | "Caution" | "Avoid") {
   }
   return {
     headline: "PLAY WITH CAUTION",
-    body: "Moderate winter haze. Keep intense sprints short; stick to the afternoon window.",
+    body: "Moderate haze expected in the best window. Keep intense sprints short.",
     bg: "rgba(245, 158, 11, 0.16)",
     border: "rgba(245, 158, 11, 0.45)",
     text: "#78350f",
@@ -75,11 +74,11 @@ function getPlayabilityCopy(
   forecastValidated: boolean,
 ) {
   const base = getValidatedPlayabilityCopy(verdict);
-  if (forecastValidated) return base;
+  if (forecastValidated) return { ...base, headline: `BEST WINDOW: ${base.headline}` };
 
   const nowOnly = {
     Go: {
-      headline: "AIR IS CLEAN RIGHT NOW",
+      headline: "AIR LOOKS CLEAN RIGHT NOW",
       body: "Based on the latest sensor readings only. No forecast or practice window is available for this location yet.",
     },
     Caution: {
@@ -190,7 +189,9 @@ export function GroundDetailPanel({
   const { now, coverage, stations } = assessment;
   const forecastValidated = assessment.forecast_validated === true;
   const slot = forecastValidated ? assessment.best_slot : undefined;
-  const hourly = forecastValidated ? (assessment.hourly ?? []) : [];
+  const hourlyAll = forecastValidated ? (assessment.hourly ?? []) : [];
+  // Show only the day of the best window so hours never repeat across two days.
+  const hourly = slot ? hourlyAll.filter((h) => h.time.slice(0, 10) === slot.start.slice(0, 10)) : hourlyAll;
   const primaryVerdict = slot?.verdict ?? now.verdict;
   const playBanner = getPlayabilityCopy(primaryVerdict, forecastValidated);
   const smogStatus = getWindowSmogStatus(slot?.start);
@@ -210,6 +211,8 @@ export function GroundDetailPanel({
   const slotStartH = slot ? hourFromIso(slot.start) : -1;
   const slotEndH = slot ? hourFromIso(slot.end) : -1;
   const activePoint = activeBarIdx !== null ? hourly[activeBarIdx] : undefined;
+  const firstHourly = hourly[0];
+  const partialDay = firstHourly ? hourFromIso(firstHourly.time) > 6 : false;
 
   return (
     <div className="space-y-4">
@@ -250,6 +253,11 @@ export function GroundDetailPanel({
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
             )}
             <div>
+              {forecastValidated && slot && (
+                <div className="mb-1 text-xs font-bold uppercase tracking-wide">
+                  Right now: {now.verdict === "Go" && now.pm25_range[1] > 60 ? "Likely Go" : now.verdict} · Best window: {slot.verdict}
+                </div>
+              )}
               <div className="text-sm font-extrabold tracking-tight sm:text-base">
                 {playBanner.headline} —{" "}
                 <span className="font-semibold">{playBanner.body}</span>
@@ -268,7 +276,7 @@ export function GroundDetailPanel({
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2.5 py-1 font-semibold text-[#0f2644]">
                     <Sun className="h-3.5 w-3.5 text-[#d97706]" />
-                    Morning smog trap clears after 1 PM
+                    Afternoon air is usually cleaner
                     {morningAvg !== null && afternoonAvg !== null && morningAvg > afternoonAvg
                       ? ` (${morningAvg} → ${afternoonAvg} µg/m³)`
                       : ""}
@@ -306,7 +314,9 @@ export function GroundDetailPanel({
                 {now.category}
               </span>
             </div>
-            <div className="font-mono-tech text-[11px] text-[#425d7c]">Now: {now.verdict}</div>
+            <div className="font-mono-tech text-[11px] text-[#425d7c]">
+              Now: {now.verdict === "Go" && now.pm25_range[1] > 60 ? "Likely Go" : now.verdict}
+            </div>
           </div>
 
           <div className="ios-glass-soft col-span-2 rounded-2xl p-3 sm:col-span-1">
@@ -396,7 +406,7 @@ export function GroundDetailPanel({
             <div className="mt-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono-tech text-[11px] font-semibold uppercase text-[#425d7c]">
-                  Hourly Air Quality (6a–6p)
+                  Hourly Air Quality · {formatDay(slot.start)}{partialDay ? " · remaining hours" : ""}
                 </span>
                 {activePoint ? (
                   <span className="ios-glass-soft font-mono-tech tabular-nums inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[#0f2644]">

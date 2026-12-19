@@ -174,3 +174,16 @@ export function compareGrounds(grounds: GroundInput[]): Promise<CompareResponse>
     body: JSON.stringify({ grounds }),
   });
 }
+
+export interface HealthResponse {
+  ok: boolean;
+  stations: number;
+  as_of: string;
+  snapshot_fetched_utc?: string;
+  newest_reading_age_min?: number;
+  by_state?: { Live?: number; Delayed?: number; Stale?: number };
+}
+
+export function fetchHealth(): Promise<HealthResponse> {
+  return requestJson<HealthResponse>("/api/health");
+}

@@ -12,13 +12,21 @@ import {
   ApiError,
   assessLocation,
   compareGrounds,
+  fetchHealth,
   fetchStations,
   type AssessResponse,
+  type HealthResponse,
   type ComparedGround,
   type GroundInput,
   type StationDot,
 } from "@/lib/api";
-import { DEFAULT_GROUNDS, loadSavedGrounds, MAX_GROUNDS, saveGrounds } from "@/lib/clearpitch";
+import {
+  DEFAULT_GROUNDS,
+  formatAge,
+  loadSavedGrounds,
+  MAX_GROUNDS,
+  saveGrounds,
+} from "@/lib/clearpitch";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +36,23 @@ export const Route = createFileRoute("/")({
 });
 
 type MobileTab = "compare" | "map" | "detail";
+
+function PipelineChip({ health, nowMs }: { health: HealthResponse | null; nowMs: number }) {
+  if (!health?.snapshot_fetched_utc || nowMs === 0) return null;
+  const fetchedMs = Date.parse(health.snapshot_fetched_utc);
+  if (!Number.isFinite(fetchedMs)) return null;
+  const ageMin = Math.max(0, Math.round((nowMs - fetchedMs) / 60000));
+
+  return (
+    <span
+      title="EventBridge runs the fetch Lambda every hour; each run saves a snapshot to DynamoDB"
+      className="liquid-glass liquid-pill font-mono-tech tabular-nums py-1.5 px-3.5 text-[11px] text-[#0d1b2a]"
+    >
+      <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
+      Data fetched {formatAge(ageMin)} · AWS data pipeline active
+    </span>
+  );
+}
 
 function ClearPitchApp() {
   const [showSplash, setShowSplash] = useState(true);
@@ -76,6 +101,30 @@ function ClearPitchApp() {
       }
     }
     setBackendOffline(true);
+  }, []);
+
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [nowMs, setNowMs] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const h = await fetchHealth();
+        if (!cancelled) setHealth(h);
+      } catch {
+        if (!cancelled) setHealth(null);
+      }
+    };
+    void load();
+    setNowMs(Date.now());
+    const pollId = window.setInterval(() => void load(), 5 * 60 * 1000);
+    const tickId = window.setInterval(() => setNowMs(Date.now()), 60 * 1000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(pollId);
+      window.clearInterval(tickId);
+    };
   }, []);
 
   useEffect(() => {
@@ -291,41 +340,26 @@ function ClearPitchApp() {
         {/* Liquid Glass Hero Header */}
         <header className="liquid-glass liquid-widget refract mb-4 flex flex-col justify-between gap-4 sm:p-6 min-[900px]:flex-row min-[900px]:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="liquid-glass liquid-pill refract font-mono-tech py-1.5 px-3.5 text-[11px] uppercase tracking-wider text-[#16324f]">
-                India Winter Cricket
-              </span>
-
-              <span
-                id="status-pill"
-                className="liquid-glass liquid-pill refract font-mono-tech tabular-nums py-1.5 px-3.5 text-[11px] text-[#0d1b2a]"
-              >
-                <span className="relative flex h-2.5 w-2.5">
-                  {stationsStatus === "ready" && (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  )}
-                  <span
-                    className={`relative inline-flex h-2.5 w-2.5 rounded-full ${stationsStatus === "ready"
-                      ? "bg-emerald-500"
-                      : stationsStatus === "offline"
-                        ? "bg-rose-500"
-                        : "bg-amber-500"
-                      }`}
-                  />
+            <div className="flex flex-col items-start gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="liquid-glass liquid-pill refract font-mono-tech py-1.5 px-3.5 text-[11px] uppercase tracking-wider text-[#16324f]">
+                  India Winter Cricket
                 </span>
-                {stationsStatus === "ready"
-                  ? `${stations.length} stations tracked`
-                  : stationsStatus === "offline"
-                    ? "Backend Offline"
-                    : "Syncing India stations..."}
-              </span>
+
+                <span className="liquid-glass liquid-pill refract inline-flex items-center gap-2 font-mono-tech tabular-nums py-1.5 px-3.5 text-[11px] text-[#0d1b2a]">
+                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                  {health ? `${health.stations.toLocaleString()} stations tracked` : "Loading station count..."}
+                </span>
+              </div>
+
+              <PipelineChip health={health} nowMs={nowMs} />
             </div>
 
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0d1b2a] sm:text-4xl">
               CLEARPITCH
             </h1>
             <p className="mt-1 max-w-2xl text-sm font-medium text-[#3b5778]">
-              Real-time air safety, sensor trust, and afternoon practice windows for campus cricket.
+              Near real-time air safety, sensor trust, and afternoon practice windows for campus cricket.
             </p>
           </div>
 
@@ -385,11 +419,7 @@ function ClearPitchApp() {
             <div className="flex items-center gap-2 font-semibold">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
-                ClearPitch backend is unreachable (503/offline). Start{" "}
-                <code className="font-mono-tech rounded bg-white/80 px-1.5 py-0.5 text-xs">
-                  python backend/server.py
-                </code>{" "}
-                on port 8000.
+                Live air-quality data is unavailable right now. Check your connection and tap Retry.
               </span>
             </div>
             <button
