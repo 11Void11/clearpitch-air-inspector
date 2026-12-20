@@ -2,7 +2,7 @@
 
 **Should we practise today, and when? A smog-aware cricket practice planner for India that shows how far to trust its own numbers.**
 
-> **Live demo:** https://clearpitch.amplify.app/  |  **Demo video:** `ADD-VIDEO-LINK-HERE`
+> **Live demo:** https://clearpitch.amplify.app/  |  **Demo video:** https://youtu.be/RExsBa6fbak
 >
 > Built for the AWS hackathon problem statement **Clear Air Window**: a nearby sensor with fresh readings can be more trustworthy than a distant sensor with stale ones. ClearPitch makes that trade-off visible.
 
